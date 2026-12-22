@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hundred Seats</title>
+<meta name="claude:search" content="Hundred Seats is an options trading simulator for students. Type or build a Nifty or Bank Nifty options trade and a lecture hall of 100 seats shows how many people would make or lose money, after Indian charges. Guess first, repeat the trade up to 50 times, read the payoff graph, and have Claude question your reasoning. Emerald, pink and black. Also an options payoff calculator and strategy builder.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Hundred Seats</h1>
+  <p>Put 100 students in the same options trade and see how each one ends up.</p>
+</header>
+
+<main>
+<section class="hall band" aria-labelledby="hallsay">
+  <svg id="seats" viewBox="0 20 1000 562" role="img" aria-label="Lecture hall of 100 seats coloured by result"></svg>
+  <div class="hallside">
+    <p id="tradename"></p>
+    <h2 id="hallsay" aria-live="polite"></h2>
+    <p id="seatsay"></p>
+    <div id="guessbox" hidden>
+      <label for="guess">How many of the 100 will make money? <output id="guessout">50</output></label>
+      <input type="range" id="guess" min="0" max="100" value="50">
+      <button id="reveal">Show the hall</button>
+    </div>
+    <div class="row" id="hallbtns"><button id="guessfirst" class="quiet">Hide it and let me guess</button></div>
+    <label for="repeats">Make this trade <output id="repeatsout">once</output></label>
+    <input type="range" id="repeats" min="1" max="50" value="1">
+  </div>
+</section>
+
+<section class="trade band">
+  <div>
+    <h2>Your trade</h2>
+    <div id="readbox">
+      <label for="say">Describe it in your own words. English or Hinglish both work.</label>
+      <textarea id="say" rows="3" maxlength="800" placeholder="Bought 2 lots of Nifty 26000 CE at 90, expiry next Tuesday. My friend says there will be a rally."></textarea>
+      <button id="read">Read my trade</button>
+      <p id="readmsg" role="status"></p>
+    </div>
+    <p class="lab">Or start from a common one</p>
+    <div class="row" id="presets"></div>
+  </div>
+  <form id="form">
+    <div class="fields">
+      <label>Index<select id="symbol"><option value="NIFTY">Nifty 50</option><option value="BANKNIFTY">Bank Nifty</option><option value="OTHER">Other</option></select></label>
+      <label>Lot size<input id="lot" inputmode="numeric"></label>
+      <label>Price now, ₹<input id="spot" inputmode="decimal"></label>
+      <label>Days to expiry<input id="days" inputmode="decimal"></label>
+      <label>Volatility, %<input id="vol" inputmode="decimal"></label>
+    </div>
+    <div id="legs"></div>
+    <p id="odd" role="status" hidden></p>
+    <div class="row"><button type="button" id="addleg" class="quiet">Add a leg</button><button type="button" id="reprice" class="quiet">Set fair premiums</button><button type="button" id="matchvol" class="quiet">Match volatility to premium</button><button type="button" id="undo" class="quiet" disabled>Undo</button></div>
+    <label for="view">Suppose you are right and the market drifts <output id="viewout"></output></label>
+    <input type="range" id="view" min="-5" max="5" step="0.5" value="0">
+    <p class="note">Example prices. Type in today's price, premium and volatility from your broker's option chain.</p>
+  </form>
+</section>
+
+<section class="numbers band">
+  <dl id="figs"></dl>
+  <figure>
+    <figcaption>Result at expiry, after charges</figcaption>
+    <svg id="payoff" role="img" aria-label="Profit or loss at each expiry price"></svg>
+  </figure>
+</section>
+
+<section class="sceptic band">
+  <div>
+    <h2>The sceptic in the front row</h2>
+    <p>Say why you want this trade. Claude looks for the weakest point in your reasoning and asks about it. It won't tell you what to buy.</p>
+  </div>
+  <div>
+    <div id="turns" aria-live="polite"></div>
+    <div id="askbox">
+      <label for="why" id="whylab">Why this trade, and why now?</label>
+      <textarea id="why" rows="3" maxlength="900"></textarea>
+      <div class="row"><button id="ask">Challenge me</button><button id="restart" class="quiet" hidden>Start again</button></div>
+    </div>
+    <p id="askmsg" role="status"></p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <h2>How it works, and where it stops</h2>
+  <p>Each seat is one percentile of the possible expiry prices, using the Black-Scholes model with the volatility you enter and 6.5% interest. Above one trade, it simulates 2,000 people repeating it, each result independent. Real markets jump more than this model does, so big losses are likelier than shown.</p>
+  <p>It assumes you hold to expiry. Charges use NSE option rates in force from 1 April 2026, plus ₹20 brokerage a leg. Selling options also needs margin, which isn't modelled, and nor is your income tax.</p>
+  <p>For learning only. This is not investment advice.</p>
+  <p>Background: <a href="https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf">SEBI's August 2026 study of individual traders</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
