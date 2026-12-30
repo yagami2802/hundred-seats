@@ -1,4 +1,4 @@
-// Idea Drop: opens the Idea board, where an idea is saved and judged.
+// Idea Drop: opens the public Idea board website, where an idea is saved in the browser.
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const system = ({ ground, well, ink, gray, accent, muted }) => {
   const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o });
@@ -7,13 +7,13 @@ const system = ({ ground, well, ink, gray, accent, muted }) => {
 const { t, second, well, gray, accent, root } = system({ ground: { light: "#03642B", dark: "#01421A" }, well: { light: "#015122", dark: "#003011" }, ink: "#FFFFFF", gray: { light: "#FFFFFFC7", dark: "#FFFFFFB8" }, accent: "#EFDD71", muted: "#FFFFFFBF" });
 const DEEP = "#032E15", LEFT = { textAlign: "leading", maxWidth: "infinity", frameAlign: "leading" };
 
-const BOARD = "https://claude.ai/artifact/4hBTqw3e2ZbiwfQeCAVUZZ";
+const BOARD = "https://agastya-idea-board.netlify.app/";
 // The slip: a yellow note that opens the Idea board at its empty note.
 const slip = (h, z, w = "infinity") => Link(BOARD + "#new", VStack({ align: "leading", spacing: 0, ...(w === "infinity" ? { maxWidth: w } : { width: w }), height: h, padding: 12, background: accent, cornerRadius: 16 },
   HStack({ spacing: 0, maxWidth: "infinity" }, Icon("lightbulb", { font: h > 150 ? 48 : 28, style: "duotone", color: DEEP, fill: "#FFFFFF" }), Spacer({ minLength: 0 }), Icon("plus", { font: 17, weight: "bold", color: DEEP })),
   Spacer({ minLength: 0 }), t("New idea", z, "bold", { color: DEEP, lineLimit: 2, lineGap: 0, ...LEFT, accentable: true })));
-// What the board says of each idea.
-const TAKES = [["thumbs-up", "What's good", "The part worth keeping"], ["warning", "What's weak", "Said honestly"], ["arrow-right", "Next step", "One thing for this week"]];
+// What the site does with an idea.
+const TAKES = [["tray", "Saved ideas", "Kept in your browser"], ["sparkle", "Council", "Five views, one verdict"], ["bell", "Reminders", "Set through Claude"]];
 const takes = (h, two) => VStack({ align: "leading", spacing: 0, maxWidth: "infinity" }, TAKES.map(([icon, a, b]) => HStack({ spacing: 12, height: h, maxWidth: "infinity" },
   Icon(icon, two ? { font: 20, color: accent, width: 36, height: 36, background: well, cornerRadius: 12 } : { font: 17, color: accent, width: 20 }),
   VStack({ align: "leading", spacing: 6, ...LEFT }, t(a, 15, "semibold", LEFT), two ? second(b, 15, LEFT) : null))));

@@ -1,8 +1,8 @@
 {
- "skill": "97be1c24.82e957bc",
+ "skill": "97be1c24.3bc79b5a",
  "harness": "1.1",
  "name": "Idea Drop",
- "prompt": "A widget or shortcut on the Home Screen that I can click to add my idea. It opens my Idea board, a web page where my idea is saved and Claude gives inputs on it and judges it.",
+ "prompt": "A Home Screen widget that is a shortcut to my Idea board website, agastya-idea-board.netlify.app, that I can click to add my idea.",
  "look": {
   "level": 3,
   "style": "Next reminder slip",
