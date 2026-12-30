@@ -1,0 +1,20 @@
+{
+ "skill": "97be1c24.82e957bc",
+ "harness": "1.1",
+ "name": "Idea Drop",
+ "prompt": "A widget or shortcut on the Home Screen that I can click to add my idea. It opens my Idea board, a web page where my idea is saved and Claude gives inputs on it and judges it.",
+ "look": {
+  "level": 3,
+  "style": "Next reminder slip",
+  "idea": "One tap to put an idea on the board",
+  "hero": "A yellow note slip that takes a new idea",
+  "archetype": "headline",
+  "palette": "deep green, white ink, note yellow",
+  "type": "default"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": []
+}

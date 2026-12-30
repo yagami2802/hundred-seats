@@ -1,9 +1,0 @@
-{
-  "name": "hundred-seats",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "See how an options trade ends for 100 students before you place it",
-  "scripts": { "test": "node --test tests/*.test.js", "start": "python3 -m http.server 8000" },
-  "engines": { "node": ">=20" }
-}
